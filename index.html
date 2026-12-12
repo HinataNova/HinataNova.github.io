@@ -179,10 +179,25 @@
       color: var(--text-2);
       margin-bottom: 14px;
     }
-    .bio {
+    .bio-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+    .bio-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
       font-size: 13.5px;
-      line-height: 1.7;
+      line-height: 1.5;
       color: var(--muted);
+    }
+    .bio-list strong {
+      color: var(--text);
+      font-weight: 600;
+      white-space: nowrap;
     }
     .hero-actions {
       display: flex;
@@ -434,11 +449,13 @@
       <div class="hero-grid">
         <div>
           <h1>HinataNova</h1>
-          <p class="subtitle">AI Agent Harness · Systems · Build &amp; CI/CD</p>
-          <p class="bio">
-            Designing AI Agent harnesses and general-purpose microkernels in Rust,
-            with hands-on experience in C++ systems, Unreal Engine (UE) build pipelines, and Jenkins / Groovy CI/CD automation.
-          </p>
+          <p class="subtitle">AI Agent &amp; Systems Engineer</p>
+          <ul class="bio-list">
+            <li><span class="dot-sm" style="background: var(--accent);"></span><span><strong>AI Agent Engineering</strong> — Harness architecture, tool routing, MCP &amp; evals</span></li>
+            <li><span class="dot-sm" style="background: #fb923c;"></span><span><strong>Systems &amp; Kernels</strong> — Zero-unsafe Rust &amp; C++ capability sandboxing</span></li>
+            <li><span class="dot-sm" style="background: var(--cyan);"></span><span><strong>Unreal Engine (UE)</strong> — Automated build, cooking &amp; packaging systems</span></li>
+            <li><span class="dot-sm" style="background: #34d399;"></span><span><strong>CI/CD &amp; Delivery</strong> — Jenkins, Groovy pipelines, Docker &amp; Git</span></li>
+          </ul>
           <div class="hero-actions">
             <div class="cta-btn primary" id="copy-email" role="button" tabindex="0" title="Click to copy email">
               <span class="pulse"></span>
@@ -451,23 +468,23 @@
         </div>
 
         <div class="about-card">
-          <div class="about-head mono">ABOUT · CORE STRENGTHS</div>
+          <div class="about-head mono">PROFILE · SPECS</div>
           <ul class="strength-list">
             <li>
-              <span class="strength-left"><span class="dot-sm" style="background: var(--accent);"></span>AI Agent Design</span>
-              <span class="strength-tag mono">Harness · MCP · Eval</span>
+              <span class="strength-tag mono">FOCUS</span>
+              <span class="mono" style="font-size:12px; font-weight:600;">Agent Harness &amp; Kernel</span>
             </li>
             <li>
-              <span class="strength-left"><span class="dot-sm" style="background: #fb923c;"></span>Rust / C++ Core</span>
-              <span class="strength-tag mono">Microkernel · Sandbox</span>
+              <span class="strength-tag mono">LANGUAGES</span>
+              <span class="mono" style="font-size:12px; font-weight:600;">Rust · C++ · Python</span>
             </li>
             <li>
-              <span class="strength-left"><span class="dot-sm" style="background: var(--cyan);"></span>Unreal Engine</span>
-              <span class="strength-tag mono">UE Build &amp; Automation</span>
+              <span class="strength-tag mono">BUILD / CI</span>
+              <span class="mono" style="font-size:12px; font-weight:600;">UE · Jenkins · Groovy</span>
             </li>
             <li>
-              <span class="strength-left"><span class="dot-sm" style="background: #34d399;"></span>CI/CD Delivery</span>
-              <span class="strength-tag mono">Jenkins · Groovy · Docker</span>
+              <span class="strength-tag mono">STATUS</span>
+              <span class="mono" style="font-size:12px; font-weight:600; color: var(--work-text);">● Open to Full-Time</span>
             </li>
           </ul>
         </div>
