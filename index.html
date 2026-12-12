@@ -184,6 +184,13 @@
       line-height: 1.7;
       color: var(--muted);
     }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
 
     /* About Strengths Card */
     .about-card {
@@ -432,6 +439,15 @@
             Designing AI Agent harnesses and general-purpose microkernels in Rust,
             with hands-on experience in C++ systems, Unreal Engine (UE) build pipelines, and Jenkins / Groovy CI/CD automation.
           </p>
+          <div class="hero-actions">
+            <div class="cta-btn primary" id="copy-email" role="button" tabindex="0" title="Click to copy email">
+              <span class="pulse"></span>
+              <span class="cta-label">Open to Work</span>
+              <span style="opacity:0.25;">|</span>
+              <span class="mono" id="email-text">ethanpasu@gmail.com</span>
+            </div>
+            <a class="cta-btn" style="background: var(--accent); color: #111113; border-color: transparent;" href="mailto:ethanpasu@gmail.com">✉ Contact Me</a>
+          </div>
         </div>
 
         <div class="about-card">
@@ -553,16 +569,9 @@
       </div>
     </section>
 
-    <!-- 4. Dedicated Status Bubble + Contact Button -->
+    <!-- 4. Minimal Footer -->
     <footer class="contact-bar">
-      <div class="cta-btn primary" id="copy-email" role="button" tabindex="0" title="Click to copy email">
-        <span class="pulse"></span>
-        <span class="cta-label">Open to Work</span>
-        <span style="opacity:0.25;">|</span>
-        <span class="mono" id="email-text">ethanpasu@gmail.com</span>
-      </div>
-      <a class="cta-btn" style="background: var(--accent); color: #111113; border-color: transparent;" href="mailto:ethanpasu@gmail.com">✉ Contact Me</a>
-      <a class="cta-btn mono" href="https://github.com/HinataNova" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="cta-btn mono" href="https://github.com/HinataNova" target="_blank" rel="noopener">GitHub · @HinataNova ↗</a>
     </footer>
   </main>
 
