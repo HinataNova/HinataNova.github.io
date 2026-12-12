@@ -267,17 +267,28 @@
     .folder-item {
       cursor: default;
       user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 560px) {
+      .folder-item { flex-direction: column; align-items: flex-start; }
     }
     .pocket {
       position: relative;
-      height: 174px;
-      margin-bottom: 14px;
+      width: 204px;
+      height: 162px;
+      flex-shrink: 0;
     }
     .pocket-back {
       position: absolute;
       inset: 14px 0 0 0;
       background: var(--folder-back);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: 16px;
     }
     .pocket-back::before {
@@ -285,10 +296,10 @@
       position: absolute;
       top: -14px;
       left: 0;
-      width: 96px;
+      width: 82px;
       height: 20px;
       background: inherit;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-bottom: none;
       border-radius: 12px 14px 0 0;
     }
@@ -299,40 +310,50 @@
     }
     .mini-card {
       position: absolute;
-      width: 82px;
-      height: 88px;
-      border-radius: 11px;
-      padding: 9px 10px;
-      font-size: 11px;
+      width: 68px;
+      height: 74px;
+      border-radius: 10px;
+      padding: 8px 9px;
+      font-size: 9.5px;
       font-weight: 700;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       transform-origin: center bottom;
     }
-    .mini-card.left  { left: 22px; top: 34px; transform: rotate(-4deg); }
-    .mini-card.mid   { left: calc(50% - 42px); top: 26px; width: 84px; height: 92px; text-align: center; z-index: 2; }
-    .mini-card.right { right: 22px; top: 34px; text-align: right; transform: rotate(4deg); }
+    .mini-card.s1 { left: 16px;  top: 32px; transform: rotate(-8deg); }
+    .mini-card.s2 { left: 48px;  top: 24px; transform: rotate(-2deg); z-index: 2; }
+    .mini-card.s3 { left: 84px;  top: 22px; transform: rotate(3deg);  z-index: 3; }
+    .mini-card.s4 { right: 16px; top: 32px; transform: rotate(8deg);  text-align: right; }
 
-    /* Real tactile hover fan-out */
-    .folder-item:hover .mini-card.left  { transform: translate(-14px, -22px) rotate(-12deg); }
-    .folder-item:hover .mini-card.mid   { transform: translate(0, -30px) rotate(1deg) scale(1.03); }
-    .folder-item:hover .mini-card.right { transform: translate(14px, -20px) rotate(12deg); }
+    .folder-item:hover .mini-card.s1 { transform: translate(-14px, -18px) rotate(-16deg); }
+    .folder-item:hover .mini-card.s2 { transform: translate(-6px, -26px) rotate(-6deg); }
+    .folder-item:hover .mini-card.s3 { transform: translate(6px, -24px) rotate(6deg); }
+    .folder-item:hover .mini-card.s4 { transform: translate(15px, -16px) rotate(16deg); }
 
     .pocket-front {
       position: absolute;
       left: 0; right: 0; bottom: 0;
-      height: 110px;
+      height: 102px;
       background: var(--pocket-bg);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border-strong);
       border-top-color: var(--pocket-rim);
       border-radius: 16px;
-      z-index: 3;
+      z-index: 4;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      padding: 14px 16px;
+      padding: 13px 15px;
+      overflow: hidden;
+    }
+    .pocket-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.02) 45%, transparent 100%);
+      pointer-events: none;
     }
     .pocket-front::before {
       content: "";
@@ -340,12 +361,23 @@
       top: -1px;
       left: 50%;
       transform: translateX(-50%);
-      width: 64px;
-      height: 11px;
-      background: var(--bg);
-      border-radius: 0 0 12px 12px;
-      border: 1px solid var(--border);
+      width: 56px;
+      height: 10px;
+      background: var(--card);
+      border-radius: 0 0 11px 11px;
+      border: 1px solid var(--border-strong);
       border-top: none;
+    }
+    .folder-meta { display: flex; flex-direction: column; gap: 6px; }
+    .folder-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: var(--pill);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      width: fit-content;
     }
     .stamp {
       font-size: 10.5px;
@@ -504,17 +536,22 @@
           <div class="pocket">
             <div class="pocket-back"></div>
             <div class="pocket-cards mono">
-              <div class="mini-card left" style="background: linear-gradient(135deg,#3f3f46,#27272a); color:#e4e4e7;">abi</div>
-              <div class="mini-card mid" style="background: linear-gradient(135deg,#d4f542,#96c400); color:#111113;">kernel</div>
-              <div class="mini-card right" style="background: linear-gradient(135deg,#f59e0b,#b45309); color:#18181b;">utils</div>
+              <div class="mini-card s1" style="background: linear-gradient(135deg,#2e3138,#191b20); color:#d4d4d8;">abi</div>
+              <div class="mini-card s2" style="background: linear-gradient(135deg,#33401d,#1b2210); color:#ddf57a;">ring0</div>
+              <div class="mini-card s3" style="background: linear-gradient(135deg,#a8ce28,#587012); color:#111113; text-align:center;">kernel</div>
+              <div class="mini-card s4" style="background: linear-gradient(135deg,#433527,#211a14); color:#fde68a;">utils</div>
             </div>
             <div class="pocket-front">
               <span class="dot-sm" style="background: var(--accent);"></span>
-              <span class="stamp mono">CORE</span>
+              <span class="stamp mono">01 · CORE</span>
             </div>
           </div>
-          <div class="folder-title">Pole</div>
-          <div class="folder-desc">Microkernel for AI Agents</div>
+          <div class="folder-meta">
+            <div class="folder-title" style="font-size:18px;">Pole</div>
+            <div class="folder-desc">Microkernel for AI Agents</div>
+            <span class="folder-pill mono">abi · kernel · utilities</span>
+            <span class="folder-pill mono">Zero-Unsafe Rust</span>
+          </div>
         </article>
 
         <!-- Singularity -->
@@ -522,17 +559,22 @@
           <div class="pocket">
             <div class="pocket-back"></div>
             <div class="pocket-cards mono">
-              <div class="mini-card left" style="background: linear-gradient(135deg,#3f3f46,#27272a); color:#e4e4e7;">router</div>
-              <div class="mini-card mid" style="background: linear-gradient(135deg,#38bdf8,#0284c7); color:#0b1120;">harness</div>
-              <div class="mini-card right" style="background: linear-gradient(135deg,#a78bfa,#6d28d9); color:#ffffff;">mcp</div>
+              <div class="mini-card s1" style="background: linear-gradient(135deg,#2e3138,#191b20); color:#d4d4d8;">llm</div>
+              <div class="mini-card s2" style="background: linear-gradient(135deg,#1d3247,#0f1a26); color:#bae6fd;">router</div>
+              <div class="mini-card s3" style="background: linear-gradient(135deg,#2aa3df,#0d5580); color:#ffffff; text-align:center;">harness</div>
+              <div class="mini-card s4" style="background: linear-gradient(135deg,#31294e,#19142b); color:#ddd6fe;">mcp</div>
             </div>
             <div class="pocket-front">
               <span class="dot-sm" style="background: var(--cyan);"></span>
-              <span class="stamp mono">HARNESS</span>
+              <span class="stamp mono">02 · HARNESS</span>
             </div>
           </div>
-          <div class="folder-title">Singularity</div>
-          <div class="folder-desc">AI Agent Harness Built on Pole</div>
+          <div class="folder-meta">
+            <div class="folder-title" style="font-size:18px;">Singularity</div>
+            <div class="folder-desc">AI Agent Harness Built on Pole</div>
+            <span class="folder-pill mono">harness · router · mcp</span>
+            <span class="folder-pill mono">Protocol-Agnostic</span>
+          </div>
         </article>
       </div>
 
